@@ -1,0 +1,8 @@
+read x;
+x := 10;
+repeat
+    x := x + 1;
+    write x;
+until x = 20;
+write x;
+end

@@ -1,0 +1,7 @@
+read      x
+x:   =10
+repeat
+
+until   5=5
+else
+end
