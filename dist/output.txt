@@ -1,5 +1,0 @@
-Lexeme | Token     
--------+-----------
-read   | READ      
-x      | IDENTIFIER
-x      | IDENTIFIER
