@@ -142,8 +142,11 @@ def get_token(file):
     
     elif state == State.ERROR:
         return Token(lexeme, TokenType.INVALID)
-    
+
+
 def scan_file(filename):
+    global has_errors
+    has_errors = False
     tokens = []
     with open(filename, 'r') as file:
         while True:
@@ -152,10 +155,12 @@ def scan_file(filename):
                 break
             elif token.tokentype == TokenType.INVALID:
                 print(f"Error: Invalid token '{token.tokenvalue}'")
+                has_errors = True
                 break
             else:
                 tokens.append(token)
     return tokens
+
 
 def print_tokens_table(tokens: list[Token], output_file=None):
     """Pretty-print a list of Token objects in a simple table."""
@@ -192,12 +197,19 @@ def print_tokens_table(tokens: list[Token], output_file=None):
 if __name__ == "__main__":
     # Check if input file is provided
     if len(sys.argv) < 2:
-        print("Usage: scanner.exe <input_file>")
-        print("Example: scanner.exe input.txt")
-        sys.exit(1)
-    
-    input_filename = sys.argv[1]
-    output_filename = 'output.txt'
+        # Prompt user for input and output files
+        print("Lexical Scanner")
+        print("-" * 40)
+        input_filename = input("Enter input file name (default: input.txt): ").strip()
+        if not input_filename:
+            input_filename = 'input.txt'
+        
+        output_filename = input("Enter output file name (default: output.txt): ").strip()
+        if not output_filename:
+            output_filename = 'output.txt'
+    else:
+        input_filename = sys.argv[1]
+        output_filename = sys.argv[2] if len(sys.argv) > 2 else 'output.txt'
     
     try:
         # Scan the input file
@@ -207,12 +219,12 @@ if __name__ == "__main__":
         with open(output_filename, 'w') as output_file:
             print_tokens_table(tokens, output_file)
         
-        print(f"Scanning complete! Results written to {output_filename}")
+        print(f"Scanning complete{" with errors" if has_errors else ""}! Results written to {output_filename}")
         
     except FileNotFoundError:
         print(f"Error: Input file '{input_filename}' not found.")
-        sys.exit(1)
     except Exception as e:
         print(f"Error: {e}")
-        sys.exit(1)
+    
+    input("\nPress Enter to exit...")
         
